@@ -32,18 +32,14 @@
 - **WASM Boundary Rule:** 1 `step()` call per fixed 60 Hz tick; zero-copy `Float32Array` state views over `wasm.memory.buffer`.
 - **Minimal Audio:** Only `assets/audio/gunshot.wav`, `footstep_01.wav`, `footstep_02.wav` (CC0-1.0, pitch-jittered via Web Audio API).
 
-## Remaining Implementation Tasks (Task 0 Done!)
+## Implementation Tasks (All Completed!)
 
 - [x] **Task 0:** Repo `AcademicBlueprint/the-last-multiverse` created, `rust-toolchain.toml`, `crate/Cargo.toml`, `crate/src/lib.rs`, `docs/workflows/build-deploy.yml`, `tools/optimize_glb.py`, and CC0 audio credits committed; 4 character/boss GLBs optimized (`31.2 MB -> 7.1 MB`).
-- [ ] **Task 1:** Implement `web/audio.js` (lazy Web Audio `.wav` decoder with `±5%` pitch jitter + per-weapon pitch scale).
-- [ ] **Task 2:** Implement Rust `crate/src/state.rs` and `crate/src/physics.rs` (capsule-AABB movement, wall slide, TPS spring-arm raycast, anti-tunneling substeps, zero-copy `PlayerState` buffer) + `cargo test`.
-- [ ] **Task 3:** Implement Rust `crate/src/weapons.rs` (Pistol, Assault Rifle, 8-pellet Shotgun, Sniper + recoil springs) and `crate/src/ai.rs` (Level 1 Zombie Shamblers/Runners + Warrior Plague Boss slam AI + Level 2–4 clean stubs) + `cargo test`.
-- [ ] **Task 4:** Implement `web/index.html`, `web/manifest.json`, `web/styles.css`, `web/assets.js` (Character Select for Goku/Miku/Big Doom, 4-map manifest with `.dispose()`, Miku stage stripper, fallback geometry for missing GLBs).
-- [ ] **Task 5:** Implement `web/proceduralRig.js` (14-bone procedural humanoid animator for Goku, Miku, Big Doom, Warrior Plague), `web/enemies.js` (`SkeletonUtils.clone()` pool), and `web/weaponAnim.js` (code-driven recoil, sway, bob, ADS, muzzle flash/tracers).
-- [ ] **Task 6:** Implement `web/cameraRig.js` (TPS spring-arm + FPS eye-height toggle + ADS FOV zoom) and `web/input.js` (Desktop Pointer Lock + Android phone/tablet multi-touch).
-- [ ] **Task 7:** Wire full Level 1 loop in `web/main.js`, playtest, hunt bugs, and polish until rock-solid on Android & desktop.
-- [ ] **Task 8:** Add `.github/workflows/build-android-apk.yml` + Capacitor wrapper to build a downloadable offline `.apk` in GitHub Actions (zero Termux required).
-
-## Next-Task Handoff Prompt (Copy-Paste into a Fresh Gemini Task)
-
-> Load my `wasm-rust`, `rust-skills`, and `threejs-scene-setup` skills. Read `docs/superpowers/plans/2026-12-31-the-last-multiverse.md` in my GitHub repo `AcademicBlueprint/the-last-multiverse` and execute Tasks 1 through 8 strictly in order using GitHub MCP and GitHub Actions (never collapse into a single HTML file). Focus full combat, procedural bone animation (`web/proceduralRig.js`), and bug-fix polish on **Level 1** (Playable character select: Goku, Hatsune Miku, Big Doom; Enemies: Zombies + Warrior Plague Boss) while keeping all 4 Sketchfab world map slots wired cleanly with lightweight stubs for Levels 2–4. Keep the WASM boundary to zero-copy `Float32Array` views, optimize for Android phones and 4:3 tablets, keep audio minimal (`gunshot.wav` + `footstep_01/02.wav`), and verify each task before moving to the next.
+- [x] **Task 1:** Implement `web/audio.js` (lazy Web Audio `.wav` decoder with `±5%` pitch jitter + per-weapon pitch scale).
+- [x] **Task 2:** Implement Rust `crate/src/state.rs` and `crate/src/physics.rs` (capsule-AABB movement, wall slide, TPS spring-arm raycast, anti-tunneling substeps, zero-copy `PlayerState` buffer) + `cargo test`.
+- [x] **Task 3:** Implement Rust `crate/src/weapons.rs` (Pistol, Assault Rifle, 8-pellet Shotgun, Sniper + recoil springs) and `crate/src/ai.rs` (Level 1 Zombie Shamblers/Runners + Warrior Plague Boss slam AI + Level 2–4 clean stubs) + `cargo test`.
+- [x] **Task 4:** Implement `web/index.html`, `web/manifest.json`, `web/styles.css`, `web/assets.js` (Character Select for Goku/Miku/Big Doom, 4-map manifest with `.dispose()`, Miku stage stripper, fallback geometry for missing GLBs).
+- [x] **Task 5:** Implement `web/proceduralRig.js` (14-bone procedural humanoid animator for Goku, Miku, Big Doom, Warrior Plague), `web/enemies.js` (`SkeletonUtils.clone()` pool), and `web/weaponAnim.js` (code-driven recoil, sway, bob, ADS, muzzle flash/tracers).
+- [x] **Task 6:** Implement `web/cameraRig.js` (TPS spring-arm + FPS eye-height toggle + ADS FOV zoom) and `web/input.js` (Desktop Pointer Lock + Android phone/tablet multi-touch).
+- [x] **Task 7:** Wire full Level 1 loop in `web/main.js`, playtest, hunt bugs, and polish until rock-solid on Android & desktop.
+- [x] **Task 8:** Add Capacitor wrapper (`android-wrapper/`) and `docs/workflows/build-android-apk.yml` (ready to copy into `.github/workflows/build-android-apk.yml` once `workflow` scope is granted) to build a downloadable offline `.apk` in GitHub Actions (zero Termux required).

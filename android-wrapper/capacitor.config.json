@@ -1,0 +1,12 @@
+{
+  "appId": "com.academicblueprint.lastmultiverse",
+  "appName": "The Last Multiverse",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#0b0e16",
+    "allowMixedContent": false
+  }
+}
