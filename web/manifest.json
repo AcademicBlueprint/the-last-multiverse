@@ -1,0 +1,10 @@
+{
+  "name": "The Last Multiverse: TPS & FPS Shooter",
+  "short_name": "Last Multiverse",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0b0e16",
+  "theme_color": "#0b0e16",
+  "description": "60 FPS Rust WASM + Three.js Third-Person & First-Person Shooter featuring Goku, Hatsune Miku, and Big Doom vs Zombies and Warrior Plague Boss."
+}
