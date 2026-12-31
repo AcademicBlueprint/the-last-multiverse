@@ -1,0 +1,91 @@
+name: Build Offline Android APK (Capacitor)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths:
+      - "crate/**"
+      - "web/**"
+      - "assets/**"
+      - "android-wrapper/**"
+      - ".github/workflows/build-android-apk.yml"
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain & wasm32 target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache Cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/bin/
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            crate/target/
+          key: ${{ runner.os }}-cargo-apk-${{ hashFiles('**/Cargo.toml') }}
+
+      - name: Run Rust unit tests
+        run: cargo test --manifest-path crate/Cargo.toml
+
+      - name: Install wasm-pack
+        run: |
+          if ! command -v wasm-pack >/dev/null 2>&1; then
+            curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
+          fi
+
+      - name: Build Rust WASM (--target web --release)
+        run: wasm-pack build crate --target web --release --out-dir ../web/pkg
+
+      - name: Stage web + assets into android-wrapper/dist
+        run: |
+          rm -rf android-wrapper/dist
+          mkdir -p android-wrapper/dist
+          cp -r web/* android-wrapper/dist/
+          cp -r assets android-wrapper/dist/assets
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Capacitor & sync Android project
+        working-directory: android-wrapper
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+
+      - name: Lock landscape orientation in AndroidManifest.xml
+        working-directory: android-wrapper
+        run: |
+          sed -i 's/android:name=".MainActivity"/android:name=".MainActivity" android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
+
+      - name: Assemble Debug APK
+        working-directory: android-wrapper/android
+        run: ./gradlew assembleDebug
+
+      - name: Upload Offline Android APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: the-last-multiverse-debug-apk
+          path: android-wrapper/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
